@@ -1,4 +1,5 @@
 const rollButton = document.getElementById("rollButton");
+const goButton = document.querySelector(".go-button");
 const diceContainer = document.querySelector(".dice-container");
 
 // function that rolls dice
@@ -50,6 +51,19 @@ function holdDie(index) {
     }
 }
 
+function resetBoard() {
+    console.log("Reset Board");
+    for (let i=0; i < 10; i++) {
+        
+
+        const digit = document.getElementById("dig"+i);
+        digit.classList.remove("held");
+
+        const die = document.getElementById("die"+i);
+        die.classList.remove("held");
+    }
+}
+
 
 // for (const die of diceContainer.children) {
 //   die.addEventListener("click", () => holdDie(die));
@@ -63,3 +77,4 @@ for (let i=0; i<10; i++) {
 
 
 rollButton.addEventListener("click", () => rollDice());
+goButton.addEventListener("click", () => resetBoard());
