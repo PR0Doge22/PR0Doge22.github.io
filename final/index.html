@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="final.js" defer></script>
+    <title>Yahtzee Phone Number</title>
+
+    <style>
+        /* =================================
+           1. CUSTOMIZABLE STYLE VARIABLES
+        ================================= */
+
+        :root {
+            --background: #dcd1b2;
+            --container-bg: #ede8da;
+            --dice-bg: #ffffff;
+            --dice-hover: #e6dfcd;
+            --accent: #ce7909;
+            --text-color: #000000;
+            --dice-text: #5e5a54;
+
+            --container-width: 850px;
+            --dice-size: 65px;
+            --dice-gap: 12px;
+
+            --border-radius: 12px;
+            --dice-radius: 10px;
+
+            --font-primary: 'Archivo Black', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-secondary: 'helvetica-lt-pro', -apple-system, sans-serif;
+        }
+
+        /* =================================
+           2. GENERAL PAGE STYLES
+        ================================= */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            background: var(--background);
+            color: var(--text-color);
+            font-family: var(--font-family);
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 30px 15px;
+        }
+
+        /* =================================
+           3. MAIN CONTAINER
+        ================================= */
+
+        .game-container {
+            width: 100%;
+            max-width: var(--container-width);
+            background: var(--container-bg);
+
+            padding: 40px 30px;
+            border-radius: var(--border-radius);
+
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            font-family: var(--font-secondary);
+            font-size: 1rem;
+            opacity: 0.8;
+            margin-bottom: 35px;
+        }
+
+        /* =================================
+           4. PHONE NUMBER DISPLAY
+        ================================= */
+
+        .phone-display {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+
+            gap: 8px;
+            margin-bottom: 45px;
+        }
+
+        .digit {
+            width: 48px;
+            height: 60px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background: #ffffff;
+            color: #222222;
+
+            border-radius: 6px;
+            border-bottom: 4px solid #c9c9c9;
+
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .digit.empty {
+            color: var(--dice-text);
+        }
+
+        .phone-separator {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 3px;
+        }
+
+        /* =================================
+           5. DICE SECTION
+        ================================= */
+
+        .section-title {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        .dice-container {
+            display: grid;
+
+            grid-template-columns:
+                repeat(5, var(--dice-size));
+
+            justify-content: center;
+            gap: var(--dice-gap);
+
+            margin-bottom: 35px;
+        }
+
+        .dice {
+            width: var(--dice-size);
+            height: var(--dice-size);
+
+            background: var(--dice-bg);
+            color: var(--dice-text);
+
+            border: none;
+            border-radius: var(--dice-radius);
+
+            border-bottom: 5px solid #c9c1af;
+
+            font-size: 1.8rem;
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition:
+                transform 0.15s ease,
+                background 0.15s ease;
+        }
+
+        .dice:hover {
+            background: var(--dice-hover);
+            transform: translateY(-3px);
+        }
+
+        .dice:active {
+            transform: translateY(2px);
+            border-bottom-width: 2px;
+        }
+
+        .dice:focus-visible,
+        .go-button:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 4px;
+        }
+
+        /* =================================
+        HELD / SELECTED DICE
+        ================================= */
+
+        .dice.held {
+            background: var(--accent);
+            color: #ffffff;
+
+            border-bottom: 5px solid #b88b2e;
+
+            transform: translateY(-5px);
+
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Hover effect for held dice */
+
+        .dice.held:hover {
+            background: #f3ca65;
+            transform: translateY(-7px);
+        }
+
+        /* Active effect for held dice */
+
+        .dice.held:active {
+            transform: translateY(-2px);
+            border-bottom-width: 2px;
+        }
+
+        .digit.held {
+            background: var(--accent);
+            color: #ffffff;
+
+            border-bottom: 5px solid #b88b2e;
+
+            transform: translateY(-5px);
+
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+        }
+        
+
+        /* =================================
+           7. TABLET RESPONSIVENESS
+        ================================= */
+
+        @media (max-width: 700px) {
+            :root {
+                --dice-size: 58px;
+                --dice-gap: 10px;
+            }
+
+            .game-container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .digit {
+                width: 40px;
+                height: 52px;
+                font-size: 1.5rem;
+            }
+
+            .phone-display {
+                gap: 6px;
+            }
+        }
+
+        /* =================================
+        GAME ACTION BUTTONS
+        ================================= */
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .roll-button,
+        .go-button {
+            padding: 15px 55px;
+            border: none;
+            border-radius: 8px;
+
+            font-size: 1.2rem;
+            font-weight: bold;
+
+            cursor: pointer;
+            transition: transform 0.15s ease, filter 0.15s ease;
+        }
+
+        .roll-button {
+            background: #34495e;
+            color: #fffefe;
+        }
+
+        .go-button {
+            background: var(--accent);
+            color: #ffffff;
+        }
+
+        .roll-button:hover,
+        .go-button:hover {
+            filter: brightness(1.1);
+            transform: scale(1.04);
+        }
+
+        .roll-button:active,
+        .go-button:active {
+            transform: scale(0.97);
+        }
+
+        .roll-button:focus-visible,
+        .go-button:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 4px;
+        }
+
+        /* Mobile responsiveness */
+
+        @media (max-width: 450px) {
+            .action-buttons {
+                gap: 10px;
+            }
+
+            .roll-button,
+            .go-button {
+                flex: 1;
+                padding: 14px 10px;
+                font-size: 1rem;
+            }
+        }
+
+        /* =================================
+           8. MOBILE RESPONSIVENESS
+        ================================= */
+
+        @media (max-width: 450px) {
+            :root {
+                --dice-size: 52px;
+                --dice-gap: 8px;
+            }
+
+            body {
+                padding: 15px 10px;
+            }
+
+            .game-container {
+                padding: 25px 12px;
+            }
+
+            h1 {
+                font-size: 1.6rem;
+            }
+
+            .subtitle {
+                font-size: 0.9rem;
+            }
+
+            .phone-display {
+                gap: 4px;
+                margin-bottom: 35px;
+            }
+
+            .digit {
+                width: 26px;
+                height: 42px;
+                font-size: 1.2rem;
+            }
+
+            .phone-separator {
+                font-size: 1rem;
+                margin: 0;
+            }
+
+            .dice-container {
+                grid-template-columns: repeat(5, 1fr);
+                gap: 8px;
+                width: 100%;
+            }
+
+            .dice {
+                width: 100%;
+                height: 48px;
+                font-size: 1.4rem;
+            }
+
+            .go-button {
+                width: 100%;
+                padding: 14px;
+            }
+        }
+
+        /* =================================
+           9. EXTRA SMALL MOBILE SCREENS
+        ================================= */
+
+        @media (max-width: 350px) {
+            .digit {
+                width: 23px;
+                height: 38px;
+                font-size: 1rem;
+            }
+
+            .phone-display {
+                gap: 3px;
+            }
+
+            .dice {
+                height: 43px;
+                font-size: 1.2rem;
+            }
+        }
+
+
+
+    </style>
+</head>
+
+<body>
+
+    <main class="game-container">
+
+        <h1>Please Enter Your Phone Number.</h1>
+
+        <p class="subtitle">
+            Roll the dice and build your phone number. Click dice to hold.
+        </p>
+
+        <!-- PHONE NUMBER DISPLAY -->
+
+        <div class="phone-display">
+
+            <div class="digit empty" id="dig0">0</div>
+            <div class="digit empty" id="dig1">1</div>
+            <div class="digit empty" id="dig2">2</div>
+
+            <span class="phone-separator">-</span>
+
+            <div class="digit empty" id="dig3">3</div>
+            <div class="digit empty" id="dig4">4</div>
+            <div class="digit empty" id="dig5">5</div>
+
+            <span class="phone-separator">-</span>
+
+            <div class="digit empty" id="dig6">6</div>
+            <div class="digit empty" id="dig7">7</div>
+            <div class="digit empty" id="dig8">8</div>
+            <div class="digit empty" id="dig9">9</div>
+
+        </div>
+
+        <!-- DICE BUTTONS -->
+
+        <h2 class="section-title">Your Dice</h2>
+
+        <div class="dice-container">
+
+            <button class="dice" id="die0" type="button">0</button>
+            <button class="dice" id="die1" type="button">1</button>
+            <button class="dice" id="die2" type="button">2</button>
+            <button class="dice" id="die3" type="button">3</button>
+            <button class="dice" id="die4" type="button">4</button>
+
+            <button class="dice" id="die5" type="button">5</button>
+            <button class="dice" id="die6" type="button">6</button>
+            <button class="dice" id="die7" type="button">7</button>
+            <button class="dice" id="die8" type="button">8</button>
+            <button class="dice" id="die9" type="button">9</button>
+
+        </div>
+
+        <!-- GO BUTTON -->
+
+        <div class="action-buttons">
+
+            <button class="roll-button" id="rollButton" type="button">
+                ROLL
+            </button>
+
+            <button class="go-button" type="button">
+                ENTER
+            </button>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

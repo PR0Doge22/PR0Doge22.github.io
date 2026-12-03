@@ -1,0 +1,65 @@
+const rollButton = document.getElementById("rollButton");
+const diceContainer = document.querySelector(".dice-container");
+
+// function that rolls dice
+// function that holds a specific die
+// function that sets phone # display to array values
+
+// create starting state for the board thing
+// dice go from 0-9
+
+const dieValues = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+
+function updatePhoneNumber() {
+
+    for (let i=0; i < 10; i++) {
+        
+
+        const digit = document.getElementById("dig"+i);
+        digit.textContent = dieValues[i];
+
+        const die = document.getElementById("die"+i);
+        die.textContent = dieValues[i];
+    }
+}
+
+function rollDice() {
+    // console.log("dice rolled")
+
+    for (let i = 0; i < 10; i++) { // goes from 0->9
+        const die = document.getElementById("die"+i);
+        if (die.classList.contains("held")) {} else {
+            dieValues[i] = Math.floor(Math.random() * 10);
+        }
+    }
+    
+    updatePhoneNumber();
+}
+
+function holdDie(index) {
+    const die = document.getElementById("die"+index);
+    const digit = document.getElementById("dig"+index);
+
+    if (die.classList.contains("held")) {
+        die.classList.remove("held");
+        digit.classList.remove("held");
+
+    } else {
+        die.classList.add("held");
+        digit.classList.add("held");
+    }
+}
+
+
+// for (const die of diceContainer.children) {
+//   die.addEventListener("click", () => holdDie(die));
+// }
+
+for (let i=0; i<10; i++) {
+    const die = document.getElementById("die"+i); 
+    die.addEventListener("click", () => holdDie(i));
+}
+
+
+
+rollButton.addEventListener("click", () => rollDice());
