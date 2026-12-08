@@ -9,6 +9,8 @@ const diceContainer = document.querySelector(".dice-container");
 // create starting state for the board thing
 // dice go from 0-9
 
+// comment because the thing is not updating
+
 const dieValues = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 
 const holdDisplay = document.getElementById("holdDisplay")
