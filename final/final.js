@@ -11,6 +11,9 @@ const diceContainer = document.querySelector(".dice-container");
 
 const dieValues = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 
+const holdDisplay = document.getElementById("holdDisplay")
+let holds = 8;
+
 function updatePhoneNumber() {
 
     for (let i=0; i < 10; i++) {
@@ -42,17 +45,27 @@ function holdDie(index) {
     const digit = document.getElementById("dig"+index);
 
     if (die.classList.contains("held")) {
+        holds += 1;
         die.classList.remove("held");
         digit.classList.remove("held");
 
     } else {
-        die.classList.add("held");
-        digit.classList.add("held");
+        if (holds > 0) {
+            holds -= 1;
+            die.classList.add("held");
+            digit.classList.add("held");
+        }
     }
+
+    holdDisplay.textContent = "Your Dice (" + holds + " Holds)"
 }
 
 function resetBoard() {
+    alert("You entered " + dieValues[0] + dieValues[1] + dieValues[2] + " - " + dieValues[3] + dieValues[4] + dieValues[5] + " - " + dieValues[6] + dieValues[7] + dieValues[8] + dieValues[9]);
+
     console.log("Reset Board");
+    holds = 8;
+    holdDisplay.textContent = "Your Dice (" + holds + " Holds)"
     for (let i=0; i < 10; i++) {
         
 
